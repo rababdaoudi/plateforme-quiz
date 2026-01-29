@@ -1,0 +1,407 @@
+:root {
+    /* Original Nadia Premium Palette */
+    --bs-primary: #6C5DD3;
+    --bs-secondary: #FFA28B;
+    --primary-gradient: linear-gradient(135deg, #6C5DD3 0%, #FFA28B 100%);
+    --bg-gradient: linear-gradient(135deg, #f6f8ff 0%, #f1f4ff 100%);
+
+    --bs-success: #10b981;
+    --bs-danger: #ef4444;
+    --bs-warning: #f59e0b;
+    --bs-info: #8B5CF6;
+    --power-blue: #6C5DD3;
+
+    /* Spacing & Effects */
+    --ultra-radius: 30px;
+    --glass-bg: #ffffff;
+    --glass-border: #e2e8f0;
+    --glass-shadow: 0 15px 45px rgba(108, 93, 211, 0.15);
+}
+
+/* Decorative Elements */
+.deco-circle {
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    background: var(--power-blue);
+    border-radius: 50%;
+    z-index: 0;
+    opacity: 0.1;
+}
+
+.premium-list-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-weight: 500;
+}
+
+.premium-list-item i {
+    color: var(--power-blue);
+    font-size: 1.1rem;
+}
+
+/* Background Patterns */
+.bg-pattern-dots {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.2) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+.bg-pattern-grid {
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+/* Advanced Utilities */
+.text-gradient {
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px) saturate(180%);
+    -webkit-backdrop-filter: blur(12px) saturate(180%);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-premium);
+}
+
+.hover-lift {
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.hover-lift:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 30px 60px -12px rgba(50, 50, 93, 0.25);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.delay-100 {
+    animation-delay: 0.1s;
+    opacity: 0;
+}
+
+.delay-200 {
+    animation-delay: 0.2s;
+    opacity: 0;
+}
+
+.delay-300 {
+    animation-delay: 0.3s;
+    opacity: 0;
+}
+
+body {
+    background: #f6f8ff;
+    background-image: var(--bg-gradient);
+    background-attachment: fixed;
+    font-family: var(--bs-font-sans-serif);
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+}
+
+/* Header & Nav */
+.main-header {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary-gradient);
+    color: white;
+    border-radius: 12px;
+    font-size: 1.2rem;
+    box-shadow: 0 4px 10px rgba(118, 75, 162, 0.4);
+}
+
+/* Custom Component Overrides */
+.btn-primary {
+    background: var(--primary-gradient);
+    border: none;
+    box-shadow: 0 4px 6px rgba(118, 75, 162, 0.25);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 14px rgba(118, 75, 162, 0.35);
+    background: var(--primary-gradient);
+    /* Keep gradient on hover */
+    filter: brightness(1.1);
+}
+
+.card {
+    border: none;
+    border-radius: 1rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-premium);
+}
+
+/* Footer */
+footer {
+    background: var(--primary-gradient);
+    color: white;
+    padding: 3rem 0 1rem;
+    margin-top: auto;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-col ul li {
+    margin-bottom: 0.5rem;
+}
+
+.footer-col a {
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-col a:hover {
+    color: white;
+}
+
+.social-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.social-links a:hover {
+    background: white;
+    color: var(--bs-primary) !important;
+    transform: translateY(-3px);
+}
+
+.footer-bottom {
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 1rem;
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/* Quiz specific overrides */
+.quiz-card-header {
+    height: 140px;
+    background: var(--primary-gradient);
+    border-radius: 1rem 1rem 0 0;
+    padding: 1.5rem;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    position: relative;
+}
+
+.quiz-status-badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(4px);
+    border-radius: 20px;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.75rem;
+    font-weight: bold;
+    color: white;
+    text-transform: uppercase;
+}
+
+/* Result Page Stats */
+.score-number {
+    font-size: 5rem;
+    font-weight: 800;
+    line-height: 1;
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-family: var(--font-heading);
+}
+
+/* Inputs */
+.form-control:focus {
+    border-color: var(--bs-secondary);
+    box-shadow: 0 0 0 0.25rem rgba(102, 126, 234, 0.25);
+}
+
+/* 3D Feature Cards */
+.feature-card-3d {
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    /* Bouncy spring effect */
+    border-bottom: 5px solid transparent;
+    /* Base border */
+    transform: translateY(0);
+}
+
+.feature-card-3d:hover {
+    transform: translateY(-15px) scale(1.03);
+    /* Lift and slight zoom */
+    box-shadow: 0 30px 60px -12px rgba(50, 50, 93, 0.25), 0 18px 36px -18px rgba(0, 0, 0, 0.3) !important;
+    z-index: 10;
+}
+
+.transition-all {
+    transition: all 0.3s ease;
+}
+
+/* Login & Register Button Custom Styles */
+.btn-login {
+    transition: all 0.3s ease;
+}
+
+.btn-login:hover {
+    color: var(--bs-secondary) !important;
+    /* Change to Peach on hover */
+    transform: translateY(-2px);
+    text-shadow: 0 0 1px rgba(255, 162, 139, 0.3);
+}
+
+.btn-login:active {
+    color: var(--bs-primary) !important;
+    transform: scale(0.98) translateY(0);
+}
+
+.btn-register {
+    transition: all 0.3s ease;
+    background-size: 200% auto;
+}
+
+.btn-register:hover {
+    background: linear-gradient(135deg, #FFA28B 0%, #6C5DD3 100%) !important;
+    /* Inverted Gradient */
+    box-shadow: 0 10px 20px rgba(108, 93, 211, 0.3) !important;
+    transform: translateY(-3px) !important;
+}
+
+.btn-register:active {
+    background: linear-gradient(135deg, #5b4bc0 0%, #ff8f75 100%) !important;
+    box-shadow: 0 2px 4px rgba(118, 75, 162, 0.25) !important;
+    filter: brightness(0.9);
+}
+
+/* Custom Navigation Link Styles */
+.nav-custom-link {
+    transition: all 0.3s ease;
+    position: relative;
+    font-weight: 600 !important;
+}
+
+.nav-custom-link:hover {
+    color: var(--bs-primary) !important;
+    transform: translateY(-2px);
+}
+
+.nav-custom-link:active {
+    color: var(--bs-secondary) !important;
+    transform: scale(0.95);
+}
+
+/* Add a small underline effect on hover */
+.nav-custom-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 50%;
+    background: var(--primary-gradient);
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+.nav-custom-link:hover::after {
+    width: 80%;
+}
+
+/* User Icon Menu Links */
+.nav-icon-link {
+    text-decoration: none;
+    color: #2d3748;
+    /* Dark Gray */
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    opacity: 0.8;
+}
+
+.nav-icon-link:hover {
+    color: var(--bs-primary);
+    transform: translateY(-2px);
+    opacity: 1;
+}
+
+.nav-icon-link.text-danger:hover {
+    color: #dc3545 !important;
+}
+
+.nav-icon-link i {
+    transition: transform 0.3s ease;
+}
+
+.nav-icon-link:hover i {
+    transform: scale(1.1);
+}
+
+.nav-icon-link:active {
+    transform: scale(0.95);
+}
